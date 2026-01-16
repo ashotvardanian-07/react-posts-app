@@ -372,17 +372,19 @@ body {
 
 .posts {
     gap: 40px;
-    row-gap: 3rem;
+    row-gap: 48px;
     display: grid;
     margin: 3rem auto;
     justify-items: center;
     grid-template-columns: 1fr 1fr 1fr;
 
     @media(width <= 991px) {
+        row-gap: 40px;
         grid-template-columns: 1fr 1fr;
     }
 
     @media(width <= 600px) {
+        row-gap: 32px;
         grid-template-columns: 1fr;
     }
 }
@@ -394,19 +396,25 @@ body {
     cursor: pointer;
     max-width: 360px;
     flex-direction: column;
+}
 
-    .post_iamge_container {
+.post_image_container {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 360 / 230;
+
+    img {
         width: 100%;
-        max-width: 360px;
-        aspect-ratio: 360 / 230;
-
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-
-        }
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
     }
+}
+
+.post_info {
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
 
     .lifestyle {
         color: red;
@@ -414,14 +422,14 @@ body {
         font-size: 0.8125rem;
     }
 
-    .details {
+    .detailed_info {
         gap: 5px;
         display: flex;
         align-items: center;
 
         .autor {
-            font-size: 0.75rem;
             font-weight: 500;
+            font-size: 0.75rem;
         }
 
         .date, .views {
@@ -437,5 +445,40 @@ body {
     .description {
         color: #929292;
         font-size: 0.875rem;
+    }
+}
+
+.post_modal {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+    background: rgba(69, 69, 69, 0.65);
+
+    .modal_content {
+        gap: 1rem;
+        width: 90%;
+        padding: 2rem;
+        display: flex;
+        max-width: 600px;
+        background: #fff;
+        border-radius: 8px;
+        flex-direction: column;
+
+        .close_btn {
+            align-self: flex-end;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .post_image_container {
+            max-width: unset;
+        }
     }
 }

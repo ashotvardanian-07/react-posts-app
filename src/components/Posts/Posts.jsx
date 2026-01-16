@@ -1,8 +1,10 @@
 import Post from "./Post";
 import { useState, useEffect } from "react";
+import PostModal from "./PostModal";
 
 const Posts = ({ searchValue }) => {
     const [posts, setPosts] = useState([]);
+    const [selectedPost, setSelectedPost] = useState(null);
 
     useEffect(() => {
         fetch("https://cloud.codesupply.co/endpoint/react/data.json")
@@ -22,8 +24,13 @@ const Posts = ({ searchValue }) => {
     return (
         <div className="posts container">
             {filteredPosts.map((post, index) => (
-                <Post key={index} post={post} />
+                <Post
+                    key={index}
+                    post={post}
+                    onClick={() => setSelectedPost(post)}
+                />
             ))}
+            <PostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
         </div>
     )
 }
