@@ -283,7 +283,7 @@ body {
         height: 100%;
         overflow: scroll;
         max-width: 320px;
-        position: absolute;
+        position: fixed;
         background: #ffffff;
         transition: left .3s ease;
         border-right: 1px solid #E9E9E9;
