@@ -6,7 +6,187 @@
 
 body {
     font-size: 16px;
-    line-height: 1.5;
-    background-color: #f9f9f9;
-    color: #333;
+    background-color: #ffffff;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1160px;
+}
+
+.header {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border-bottom: 1px solid #E9E9E9;
+}
+
+.first_section {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+
+    .empty {
+        flex: 1;
+    }
+
+    .logo_container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+
+        img {
+            width: 181px;
+            height: 27px;
+        }
+    }
+
+    .search_container {
+        flex: 1;
+        gap: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        .search_input {
+            display: none;
+        }
+
+        .opened {
+            display: block;
+            width: 200px;
+            border: none;
+            padding: .5rem .8rem;
+            border-bottom: 1px solid #E9E9E9;
+
+            &:focus {
+                outline: none;
+            }
+        }
+
+        .search_toggle {
+            width: 16px;
+            height: 16px;
+            border: none;
+            cursor: pointer;
+            background: none;
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}
+
+.second_section {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid #E9E9E9;
+
+    .menus {
+        gap: 32px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .menu_item {
+            height: 100%;
+            display: flex;
+            cursor: pointer;
+            position: relative;
+            align-items: center;
+
+            .menu {
+                gap: 4px;
+                display: flex;
+                align-items: center;
+
+                a {
+                    color: #000;
+                    font-size: 1rem;
+                    text-decoration: none;
+                }
+
+                svg {
+                    transition: transform .3s;
+                }
+
+                .submenu {
+                    display: none;
+                }
+            }
+
+            &:hover {
+                svg {
+                    transform: rotate(180deg);
+                }
+                .submenu {
+                    top: 100%;
+                    z-index: 1;
+                    width: 176px;
+                    display: flex;
+                    padding: 1.25rem;
+                    position: absolute;
+                    background: #ffffff;
+                    flex-direction: column;
+                    border: 1px solid #E9E9E9;
+
+                    .menu_item {
+                        padding: .5rem 0;
+
+                        .menu {
+                            gap: 4px;
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+
+                            a {
+                                font-size: 0.8125rem;
+                                transition: padding-left .2s;
+                            }
+
+                            svg {
+                                transform: rotate(-90deg);
+                            }
+                        }
+
+                        &:not(:last-child) {
+                            border-bottom: 1px solid #E9E9E9;
+                        }
+
+                        &:hover {
+                            .menu a {
+                                color: #969696;
+                                padding-left: 8px;
+                            }
+                        }
+                    }
+
+                    .menu_item:first-child {
+                        padding-top: 0;
+                    }
+
+                    .menu_item:last-child {
+                        padding-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .buy_now {
+        border: none;
+        cursor: pointer;
+        background: none;
+    }
 }
