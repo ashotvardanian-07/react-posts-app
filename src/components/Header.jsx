@@ -1,7 +1,6 @@
 import "../main.css";
 import Search from "./Search";
-import MenuItem from "./MenuItem";
-import { menus } from "../data/menus";
+import Menus from "./menu/Menus";
 import logo from "../assets/images/Logo.png";
 
 const Header = () => {
@@ -15,15 +14,7 @@ const Header = () => {
                 <Search/>
             </div>
             <div className="second_section">
-                <div className="menus container">
-                    {menus.map(menu => (
-                        <MenuItem
-                            key={menu.id}
-                            menu={menu}
-                        />
-                    ))}
-                    <button className="buy_now">Buy Now</button>
-                </div>
+                <Menus/>
             </div>
         </header>
     )
