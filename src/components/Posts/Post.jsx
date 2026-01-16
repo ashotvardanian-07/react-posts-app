@@ -1,7 +1,8 @@
 const Post = ({ post }) => {
     const {
         img = "",
-        tags = [],
+        img_2x = "",
+        tags = "",
         title = "",
         autor = "",
         date = "",
@@ -12,7 +13,7 @@ const Post = ({ post }) => {
     return (
         <div className="post_card">
             <div className="post_iamge_container">
-                <img src={img} alt="post image"/>
+                <img src={img} srcSet={img_2x} alt="post image"/>
             </div>
             <p className="lifestyle">{tags}</p>
             <h2 className="post_title">{title}</h2>

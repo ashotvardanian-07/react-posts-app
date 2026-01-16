@@ -7,6 +7,7 @@ import Posts from "./Posts/Posts";
 const MainLayout = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 991);
+    const [searchValue, setSearchValue] = useState("");
 
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth <= 991);
@@ -17,9 +18,16 @@ const MainLayout = () => {
 
     return (
         <MobileContext.Provider value={isMobile}>
-            <Header setMobileMenuOpen={setMobileMenuOpen} />
-            <MobileMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
-            <Posts />
+            <Header
+                setMobileMenuOpen={setMobileMenuOpen}
+                searchValue={searchValue}
+                setSearchValue={setSearchValue}
+            />
+            <MobileMenu
+                mobileMenuOpen={mobileMenuOpen}
+                setMobileMenuOpen={setMobileMenuOpen}
+            />
+            <Posts searchValue={searchValue} />
         </MobileContext.Provider>
     )
 }
