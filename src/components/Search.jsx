@@ -7,12 +7,12 @@ const Search = () => {
 
     return (
         <div className="search_container">
-            <input className={`search_input ${searchOpen && "opened"}`} type="text" placeholder="Search..."/>
+            <input className={`search_input ${searchOpen ? "opened" : ""}`} type="text" placeholder="Search..."/>
             <button
                 className="search_toggle"
                 onClick={() => setSearchOpen(prev => !prev)}
             >
-                {!searchOpen ? <SearchIcon/> : <CloseIcon/>}
+                {!searchOpen ? <SearchIcon /> : <CloseIcon />}
             </button>
         </div>
     )

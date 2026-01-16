@@ -1,10 +1,10 @@
-import './main.css'
-import Header from './components/Header';
+import "./main.css";
+import MainLayout from "./components/MainLayout";
 
 function App() {
   return (
     <div className="App">
-      <Header/>
+      <MainLayout />
     </div>
   );
 }
